@@ -1,0 +1,73 @@
+{
+  "alocacoes_pessoas": [
+    {
+      "critico": true,
+      "nome": "Rafael Nogueira",
+      "papel": "Tech Lead Backend",
+      "pessoa_id": "rafael",
+      "pessoa_ref": "rafael.nogueira"
+    },
+    {
+      "critico": true,
+      "nome": "Camila Duarte",
+      "papel": "Engenheira de Infra e Dados",
+      "pessoa_id": "camila",
+      "pessoa_ref": "camila.duarte"
+    },
+    {
+      "critico": true,
+      "nome": "Lucas Andrade",
+      "papel": "Desenvolvedor Fullstack",
+      "pessoa_id": "lucas",
+      "pessoa_ref": "lucas.andrade"
+    },
+    {
+      "critico": false,
+      "nome": "Bruno Teixeira",
+      "papel": "Engenheiro de QA",
+      "pessoa_id": "bruno",
+      "pessoa_ref": "bruno.teixeira"
+    }
+  ],
+  "blockers_ativos": [
+    {
+      "dono": "rafael",
+      "id": "D-001",
+      "tem_plano": true,
+      "titulo": "Entrega do lote de oxímetros Bluetooth v2 pelo fornecedor"
+    }
+  ],
+  "cadencia_dias": 14,
+  "cockpit": {
+    "dependencias_externas": "amarelo",
+    "escopo_entregas": "vermelho",
+    "fluxo_eficiencia": "vermelho",
+    "prontidao_marco": "vermelho",
+    "qualidade": "amarelo"
+  },
+  "forecast_resumo": {
+    "metodo": "beta_pert",
+    "p50_semanas": 7.68,
+    "p85_semanas": 8.08,
+    "p95_semanas": 8.29,
+    "seed": 42
+  },
+  "gerado_em": "2026-10-15T18:00:00Z",
+  "okrs_resumo": [
+    {
+      "kr_id": "O1.KR1",
+      "progresso_pct": 58.3,
+      "status": "ativo"
+    },
+    {
+      "kr_id": "O1.KR2",
+      "progresso_pct": 75.0,
+      "status": "ativo"
+    }
+  ],
+  "projeto_id": "pulsecare",
+  "projeto_nome": "PulseCare — Telemonitoramento Clínico",
+  "saude_geral": "vermelho",
+  "schema_version": "1.0",
+  "trilha": "squad"
+}

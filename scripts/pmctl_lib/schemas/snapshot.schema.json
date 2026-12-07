@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pm-template.local/schemas/v1/snapshot.schema.json",
+  "title": "Snapshot Publicado do Projeto (Contrato Entre Repositórios — Compatível 1.x)",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "projeto_id",
+    "projeto_nome",
+    "trilha",
+    "gerado_em",
+    "cadencia_dias",
+    "saude_geral",
+    "cockpit",
+    "okrs_resumo",
+    "blockers_ativos",
+    "alocacoes_pessoas"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$"
+    },
+    "projeto_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+    },
+    "projeto_nome": {
+      "type": "string",
+      "minLength": 2
+    },
+    "trilha": {
+      "type": "string",
+      "enum": ["lean", "squad", "programa"]
+    },
+    "gerado_em": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cadencia_dias": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "saude_geral": {
+      "type": "string",
+      "enum": ["verde", "amarelo", "vermelho", "sem_dado"]
+    },
+    "cockpit": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "fluxo_eficiencia",
+        "qualidade",
+        "dependencias_externas",
+        "escopo_entregas",
+        "prontidao_marco"
+      ],
+      "properties": {
+        "fluxo_eficiencia": { "type": "string", "enum": ["verde", "amarelo", "vermelho", "sem_dado"] },
+        "qualidade": { "type": "string", "enum": ["verde", "amarelo", "vermelho", "sem_dado"] },
+        "dependencias_externas": { "type": "string", "enum": ["verde", "amarelo", "vermelho", "sem_dado"] },
+        "escopo_entregas": { "type": "string", "enum": ["verde", "amarelo", "vermelho", "sem_dado"] },
+        "prontidao_marco": { "type": "string", "enum": ["verde", "amarelo", "vermelho", "sem_dado"] }
+      }
+    },
+    "okrs_resumo": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["kr_id", "progresso_pct", "status"],
+        "properties": {
+          "kr_id": { "type": "string", "pattern": "^O[0-9]+\\.KR[0-9]+$" },
+          "progresso_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 200 },
+          "status": { "type": "string", "enum": ["ativo", "atingido", "em_risco", "cancelado"] }
+        }
+      }
+    },
+    "forecast_resumo": {
+      "type": ["object", "null"],
+      "additionalProperties": true,
+      "required": ["metodo", "p50_semanas", "p85_semanas", "p95_semanas", "seed"],
+      "properties": {
+        "metodo": { "type": "string", "enum": ["throughput", "beta_pert"] },
+        "p50_semanas": { "type": "number", "minimum": 0 },
+        "p85_semanas": { "type": "number", "minimum": 0 },
+        "p95_semanas": { "type": "number", "minimum": 0 },
+        "seed": { "type": "integer" }
+      }
+    },
+    "blockers_ativos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "titulo", "dono", "tem_plano"],
+        "properties": {
+          "id": { "type": "string" },
+          "titulo": { "type": "string" },
+          "dono": { "type": ["string", "null"] },
+          "tem_plano": { "type": "boolean" }
+        }
+      }
+    },
+    "alocacoes_pessoas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["pessoa_id", "pessoa_ref", "nome", "papel", "critico"],
+        "properties": {
+          "pessoa_id": { "type": "string" },
+          "pessoa_ref": { "type": ["string", "null"], "pattern": "^[a-z0-9][a-z0-9._-]{1,60}$" },
+          "nome": { "type": "string" },
+          "papel": { "type": "string" },
+          "critico": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

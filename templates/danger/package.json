@@ -1,0 +1,9 @@
+{
+  "name": "pm-template-danger",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Apresentador fino Danger.js sobre pmctl pr-check --json (PM-as-Code)",
+  "devDependencies": {
+    "danger": "13.0.10"
+  }
+}

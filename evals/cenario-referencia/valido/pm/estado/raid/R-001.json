@@ -1,0 +1,20 @@
+{
+  "atualizado_em": "2026-10-14T15:00:00Z",
+  "bloqueador": false,
+  "criado_em": "2026-09-05T10:00:00Z",
+  "descricao": "Dados de SpO2 e pressão arterial são dados pessoais sensíveis de saúde (LGPD Art. 11). Envio via canais não homologados como WhatsApp gera passivo regulatório imediato.",
+  "dono": "Dra. Patrícia Lemos",
+  "id": "R-001",
+  "impacto": "critico",
+  "itens_afetados": [
+    "US-001",
+    "US-003"
+  ],
+  "plano_mitigacao": "Restringir alertas clínicos ao painel web/app autenticado com TLS 1.2+, registro RoPA atualizado e termo de consentimento explícito.",
+  "prazo_esperado": "2026-11-15",
+  "probabilidade": "media",
+  "schema_version": "1.0",
+  "status": "aberto",
+  "tipo": "risco",
+  "titulo": "Exposição de dados sensíveis de saúde fora de canal homologado (LGPD Art. 11)"
+}

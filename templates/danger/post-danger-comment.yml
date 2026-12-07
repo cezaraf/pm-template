@@ -1,0 +1,100 @@
+# Workflow endurecido de publicação de comentário (Parte 2/2 — workflow_run isolado)
+# Publica o relatório do artefato gerado por ci.yml sem executar código do PR nem interpolar shell.
+name: Post PM-as-Code Danger Comment
+
+on:
+  workflow_run:
+    workflows: ["PM-as-Code PR Governance"]
+    types: [completed]
+
+permissions:
+  actions: read
+  pull-requests: write
+
+jobs:
+  post-comment:
+    name: Publish Danger Report on PR
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.event == 'pull_request' || github.event.workflow_run.event == 'pull_request_review'
+    steps:
+      - name: Download Danger report artifact
+        id: download_report
+        continue-on-error: true
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: pm-danger-report
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+          path: .danger-artifact
+
+      - name: Create or update PR comment safely via GitHub API
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        with:
+          script: |
+            const fs = require("fs");
+            const path = require("path");
+
+            const reportPath = path.join(".danger-artifact", "danger-report.md");
+            const prNumPath = path.join(".danger-artifact", "pr-number.txt");
+            const exitCodePath = path.join(".danger-artifact", "exit-code.txt");
+            if (!fs.existsSync(reportPath) || !fs.existsSync(prNumPath) || !fs.existsSync(exitCodePath)) {
+              core.notice("Artefato pm-danger-report ausente (workflow anterior falhou antes do Danger); nenhum comentário publicado.");
+              return;
+            }
+
+            const prRaw = fs.readFileSync(prNumPath, "utf8").trim();
+            const parsedNum = /^[0-9]+$/.test(prRaw) ? Number.parseInt(prRaw, 10) : NaN;
+            const runPrs = (context.payload.workflow_run && context.payload.workflow_run.pull_requests) || [];
+            const issueNumber = (runPrs[0] && runPrs[0].number) || parsedNum;
+            if (!Number.isInteger(issueNumber) || issueNumber <= 0) {
+              core.setFailed(`Número de PR inválido: ${prRaw}`);
+              return;
+            }
+
+            const { owner, repo } = context.repo;
+            // Verifica que o PR corresponde exatamente ao head_sha do workflow_run (evita spoofing de PR por fork)
+            const prDetails = await github.rest.pulls.get({ owner, repo, pull_number: issueNumber });
+            const expectedSha = context.payload.workflow_run && context.payload.workflow_run.head_sha;
+            if (!expectedSha || !prDetails.data.head || prDetails.data.head.sha !== expectedSha) {
+              core.setFailed(`head_sha divergente para PR #${issueNumber}; comentário bloqueado por segurança.`);
+              return;
+            }
+
+            const reportRaw = fs.readFileSync(reportPath, "utf8").trim();
+            const exitCode = fs.readFileSync(exitCodePath, "utf8").trim();
+            const marker = "<!-- pm-template-danger-comment -->";
+            const statusBadge = exitCode === "0" ? "✅ Aprovado" : "❌ Bloqueado";
+            const safeReport = (reportRaw.length > 60000 ? reportRaw.slice(0, 60000) + "\n\n...(truncado)" : reportRaw)
+              .replace(/```/g, "'''");
+            const body = [
+              marker,
+              `### PM-as-Code PR Governance — ${statusBadge}`,
+              "",
+              "```text",
+              safeReport || "(sem saída)",
+              "```",
+            ].join("\n");
+
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner,
+              repo,
+              issue_number: issueNumber,
+            });
+            const existing = comments.find(
+              (c) => c.user && c.user.type === "Bot" && typeof c.body === "string" && c.body.includes(marker)
+            );
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner,
+                repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner,
+                repo,
+                issue_number: issueNumber,
+                body,
+              });
+            }

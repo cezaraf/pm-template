@@ -1,0 +1,17 @@
+{
+  "bloqueador": false,
+  "criado_em": "2026-11-16T09:00:00Z",
+  "descricao": "Prompts das fichas podem deixar escapar defeitos plantados ou disparar falsos positivos em casos limpos.",
+  "dono": "agente-impl",
+  "id": "R-002",
+  "impacto": "alto",
+  "itens_afetados": [
+    "US-004"
+  ],
+  "plano_mitigacao": "Calibrar fichas com conjunto dev e validar no holdout reservado com >= 3 execuções via evals/run.py.",
+  "probabilidade": "media",
+  "schema_version": "1.0",
+  "status": "aberto",
+  "tipo": "risco",
+  "titulo": "Recall P0/P1 abaixo de 90% ou falsos positivos nos agentes isolados da F2b"
+}

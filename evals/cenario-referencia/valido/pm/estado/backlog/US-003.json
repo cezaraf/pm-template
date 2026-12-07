@@ -1,0 +1,52 @@
+{
+  "alinhamento_okr": "direto",
+  "atualizado_em": "2026-10-12T09:00:00Z",
+  "ciclo": "2026-C03",
+  "criado_em": "2026-09-04T10:00:00Z",
+  "criterios_aceite": [
+    "Oxímetro Bluetooth v2 sincroniza leituras contínuas com verificação de bateria e registro de consentimento LGPD."
+  ],
+  "dependencias": [
+    "US-001"
+  ],
+  "descricao": "Como paciente crônico, quero parear o novo oxímetro Bluetooth v2 com coleta contínua para enviar medições automáticas sem digitação manual.",
+  "estimativa": {
+    "estado": "confirmado",
+    "m": 8,
+    "o": 5,
+    "p": 14,
+    "unidade": "dias"
+  },
+  "ext_ref": null,
+  "id": "US-003",
+  "inicio_minimo_semana": 6,
+  "okr_ids": [
+    "O1.KR2"
+  ],
+  "pai_id": "EPIC-001",
+  "priorizacao": {
+    "business_value": 9,
+    "calibrado_em": "2026-09-05",
+    "confidence": 60,
+    "estado": "confirmado",
+    "impact": 2,
+    "justificativa_confidence": "SDK do fabricante v2 ainda sem validação em campo; lead time de hardware de 6 semanas.",
+    "justificativa_impact": "Elimina lacunas de medição noturna ligadas a reinternações evitáveis (O1.KR2).",
+    "reach": 200,
+    "risk_reduction": 8,
+    "time_criticality": 8
+  },
+  "responsavel": "rafael",
+  "schema_version": "1.0",
+  "sdd_slug": null,
+  "status": "bloqueado",
+  "tags": [
+    "hardware",
+    "bluetooth",
+    "lgpd"
+  ],
+  "tamanho_inicial": "G",
+  "tipo": "story",
+  "titulo": "Integração com oxímetro Bluetooth v2 (coleta contínua)",
+  "trilha_execucao": "hardware"
+}

@@ -1,0 +1,15 @@
+{
+  "alinhamento_okr": "direto",
+  "criado_em": "2026-11-16T09:00:00Z",
+  "dependencias": [],
+  "id": "EPIC-001",
+  "okr_ids": [
+    "O1.KR1",
+    "O1.KR2"
+  ],
+  "responsavel": "cezar",
+  "schema_version": "1.0",
+  "status": "em_progresso",
+  "tipo": "epico",
+  "titulo": "Metodologia PM-as-Code v1.0 (F0 a F4)"
+}

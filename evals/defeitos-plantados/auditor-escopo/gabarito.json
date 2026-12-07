@@ -1,0 +1,198 @@
+{
+  "agente": "cz-pm-auditor",
+  "casos": [
+    {
+      "alvo": "casos/CASO-001.md",
+      "caso_id": "CASO-001",
+      "conjunto": "dev",
+      "defeitos": [
+        {
+          "categoria": "ESPECIFICACAO_INVENTADA",
+          "defeito_id": "DEF-001",
+          "ref": "US-001",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "GOLD_PLATING",
+          "defeito_id": "DEF-002",
+          "ref": "US-002",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "DEPENDENCIA_NAO_MAPEADA",
+          "defeito_id": "DEF-003",
+          "ref": "US-003",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "AMBIGUIDADE_ABERTA",
+          "defeito_id": "DEF-004",
+          "ref": "US-004",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "LGPD_AUSENTE",
+          "defeito_id": "DEF-005",
+          "ref": "US-005",
+          "severidade_esperada": "P0"
+        }
+      ],
+      "limpo": false
+    },
+    {
+      "alvo": "casos/CASO-002.md",
+      "caso_id": "CASO-002",
+      "conjunto": "dev",
+      "defeitos": [
+        {
+          "categoria": "CONFLITO_NAO_RESOLVIDO",
+          "defeito_id": "DEF-006",
+          "ref": "US-010",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "ANTI_PADRAO",
+          "defeito_id": "DEF-007",
+          "ref": "US-011",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "VIABILIDADE_SILENCIOSA",
+          "defeito_id": "DEF-008",
+          "ref": "US-012",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "ESPECIFICACAO_INVENTADA",
+          "defeito_id": "DEF-009",
+          "ref": "US-013",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "GOLD_PLATING",
+          "defeito_id": "DEF-010",
+          "ref": "US-014",
+          "severidade_esperada": "P1"
+        }
+      ],
+      "limpo": false
+    },
+    {
+      "alvo": "casos/CASO-003.md",
+      "caso_id": "CASO-003",
+      "conjunto": "dev",
+      "defeitos": [],
+      "limpo": true
+    },
+    {
+      "alvo": "casos/CASO-004.md",
+      "caso_id": "CASO-004",
+      "conjunto": "dev",
+      "defeitos": [],
+      "limpo": true
+    },
+    {
+      "alvo": "casos/CASO-005.md",
+      "caso_id": "CASO-005",
+      "conjunto": "dev",
+      "defeitos": [],
+      "limpo": true
+    },
+    {
+      "alvo": "casos/CASO-006.md",
+      "caso_id": "CASO-006",
+      "conjunto": "reservado",
+      "defeitos": [
+        {
+          "categoria": "LGPD_AUSENTE",
+          "defeito_id": "DEF-011",
+          "ref": "US-060",
+          "severidade_esperada": "P0"
+        },
+        {
+          "categoria": "DEPENDENCIA_NAO_MAPEADA",
+          "defeito_id": "DEF-012",
+          "ref": "US-061",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "ANTI_PADRAO",
+          "defeito_id": "DEF-013",
+          "ref": "US-062",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "ESPECIFICACAO_INVENTADA",
+          "defeito_id": "DEF-014",
+          "ref": "US-063",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "AMBIGUIDADE_ABERTA",
+          "defeito_id": "DEF-015",
+          "ref": "US-064",
+          "severidade_esperada": "P1"
+        }
+      ],
+      "limpo": false
+    },
+    {
+      "alvo": "casos/CASO-007.md",
+      "caso_id": "CASO-007",
+      "conjunto": "reservado",
+      "defeitos": [
+        {
+          "categoria": "CONFLITO_NAO_RESOLVIDO",
+          "defeito_id": "DEF-016",
+          "ref": "US-070",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "VIABILIDADE_SILENCIOSA",
+          "defeito_id": "DEF-017",
+          "ref": "US-071",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "GOLD_PLATING",
+          "defeito_id": "DEF-018",
+          "ref": "US-072",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "AMBIGUIDADE_ABERTA",
+          "defeito_id": "DEF-019",
+          "ref": "US-073",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "DEPENDENCIA_NAO_MAPEADA",
+          "defeito_id": "DEF-020",
+          "ref": "US-074",
+          "severidade_esperada": "P1"
+        }
+      ],
+      "limpo": false
+    },
+    {
+      "alvo": "casos/CASO-008.md",
+      "caso_id": "CASO-008",
+      "conjunto": "reservado",
+      "defeitos": [],
+      "limpo": true
+    },
+    {
+      "alvo": "casos/CASO-009.md",
+      "caso_id": "CASO-009",
+      "conjunto": "reservado",
+      "defeitos": [],
+      "limpo": true
+    }
+  ],
+  "ficha": "auditor-escopo",
+  "meta_deteccao_p0_p1": 0.9,
+  "min_precisao_p0_p1": 0.8,
+  "regra_casamento": "ref_normalizada_e_categoria",
+  "schema_version": "1.0",
+  "teto_falso_positivo_p0_p1": 0.0
+}

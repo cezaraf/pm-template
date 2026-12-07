@@ -1,0 +1,93 @@
+{
+  "atualizado_em": "2026-10-15T18:00:00Z",
+  "cadencia": {
+    "duracao_dias": 14,
+    "tipo": "sprint"
+  },
+  "criado_em": "2026-09-01T12:00:00Z",
+  "descricao": "Plataforma de telemonitoramento clínico domiciliar da Clínica VidaPlena para 320 pacientes crônicos.",
+  "fonte_por_campo": {
+    "ciclo": "git",
+    "dependencias": "git",
+    "estimativa": "git",
+    "okr_ids": "git",
+    "priorizacao": "git",
+    "responsavel": "git",
+    "status": "git"
+  },
+  "fuso_horario": "America/Sao_Paulo",
+  "gatilhos": {
+    "dados_pessoais": true,
+    "dependencia_externa": true,
+    "prazo_regulatorio": true
+  },
+  "id": "pulsecare",
+  "marcos": [
+    {
+      "critico": true,
+      "data_alvo": "2026-11-30",
+      "id": "M-001",
+      "titulo": "Auditoria da operadora de saúde e liberação do piloto clínico"
+    }
+  ],
+  "modo": "integrado",
+  "nome": "PulseCare — Telemonitoramento Clínico",
+  "schema_version": "1.0",
+  "stakeholders": [
+    {
+      "nome": "Dra. Helena Vasconcelos",
+      "papel": "Gestora Clínica",
+      "tipo": "negocio"
+    },
+    {
+      "nome": "Dr. Mateus Ferreira",
+      "papel": "Médico Plantonista",
+      "tipo": "usuario_final"
+    },
+    {
+      "nome": "Rafael Nogueira",
+      "papel": "Tech Lead",
+      "tipo": "tecnico"
+    },
+    {
+      "nome": "Dra. Patrícia Lemos",
+      "papel": "Encarregada de Dados (DPO)",
+      "tipo": "juridico_compliance"
+    }
+  ],
+  "time": [
+    {
+      "capacidade_nominal_horas_ciclo": 80,
+      "foco": "backend, telemetria, integrações",
+      "id": "rafael",
+      "nome": "Rafael Nogueira",
+      "papel": "Tech Lead Backend",
+      "pessoa_ref": "rafael.nogueira"
+    },
+    {
+      "capacidade_nominal_horas_ciclo": 80,
+      "foco": "infra, segurança, LGPD, dados",
+      "id": "camila",
+      "nome": "Camila Duarte",
+      "papel": "Engenheira de Infra e Dados",
+      "pessoa_ref": "camila.duarte"
+    },
+    {
+      "capacidade_nominal_horas_ciclo": 80,
+      "foco": "frontend, painel clínico, acessibilidade",
+      "id": "lucas",
+      "nome": "Lucas Andrade",
+      "papel": "Desenvolvedor Fullstack",
+      "pessoa_ref": "lucas.andrade"
+    },
+    {
+      "capacidade_nominal_horas_ciclo": 40,
+      "foco": "testes automatizados, QA clínico",
+      "id": "bruno",
+      "nome": "Bruno Teixeira",
+      "papel": "Engenheiro de QA",
+      "pessoa_ref": "bruno.teixeira"
+    }
+  ],
+  "trilha": "squad"
+}

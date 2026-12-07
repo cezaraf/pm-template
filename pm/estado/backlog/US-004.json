@@ -1,0 +1,41 @@
+{
+  "alinhamento_okr": "direto",
+  "ciclo": "2026-C04",
+  "criado_em": "2026-11-16T09:00:00Z",
+  "criterios_aceite": [
+    "3 agentes + 6 fichas F2",
+    "evals/run.py >= 90% recall P0/P1 em >= 3 execuções",
+    "Aprovação Claude Opus"
+  ],
+  "dependencias": [
+    "US-003"
+  ],
+  "estimativa": {
+    "estado": "confirmado",
+    "m": 3,
+    "o": 2,
+    "p": 5,
+    "unidade": "dias"
+  },
+  "id": "US-004",
+  "okr_ids": [
+    "O1.KR1",
+    "O1.KR2"
+  ],
+  "pai_id": "EPIC-001",
+  "priorizacao": {
+    "business_value": 9,
+    "calibrado_em": "2026-11-16",
+    "confidence": 80,
+    "estado": "confirmado",
+    "impact": 3,
+    "reach": 100,
+    "risk_reduction": 9,
+    "time_criticality": 8
+  },
+  "responsavel": "agente-impl",
+  "schema_version": "1.0",
+  "status": "em_progresso",
+  "tipo": "story",
+  "titulo": "Fase F2b — Operação, 3 agentes isolados, 6 fichas, guia leigos e evals reais"
+}

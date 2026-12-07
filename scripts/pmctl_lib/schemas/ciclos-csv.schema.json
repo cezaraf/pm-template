@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pm-template.local/schemas/v1/ciclos-csv.schema.json",
+  "title": "Contrato de Linha de pm/metricas/ciclos.csv",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "ciclo",
+    "inicio",
+    "fim",
+    "planejado",
+    "entregue",
+    "bugs_abertos",
+    "bugs_fechados",
+    "scope_creep"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "ciclo": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-C[0-9]{2}$"
+    },
+    "inicio": {
+      "type": "string",
+      "format": "date"
+    },
+    "fim": {
+      "type": "string",
+      "format": "date"
+    },
+    "planejado": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "entregue": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "bugs_abertos": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "bugs_fechados": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "scope_creep": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

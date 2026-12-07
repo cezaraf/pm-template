@@ -1,0 +1,19 @@
+{
+  "atualizado_em": "2026-09-10T10:00:00Z",
+  "bloqueador": false,
+  "criado_em": "2026-09-05T14:00:00Z",
+  "descricao": "Assume-se que o prontuário eletrônico legado exporta lista diária de pacientes elegíveis em CSV UTF-8 às 06h00.",
+  "dono": "camila",
+  "id": "A-001",
+  "impacto": "medio",
+  "itens_afetados": [
+    "US-002"
+  ],
+  "plano_mitigacao": "Validar job de exportação com o fornecedor do prontuário antes do piloto clínico.",
+  "prazo_esperado": "2026-10-30",
+  "probabilidade": "baixa",
+  "schema_version": "1.0",
+  "status": "aberto",
+  "tipo": "premissa",
+  "titulo": "Exportação diária estável de pacientes pelo prontuário legado"
+}

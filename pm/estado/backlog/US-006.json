@@ -1,0 +1,40 @@
+{
+  "alinhamento_okr": "direto",
+  "ciclo": "2026-C06",
+  "criado_em": "2026-11-16T09:00:00Z",
+  "criterios_aceite": [
+    "Cenário multi-projeto de 4 projetos verde",
+    "README.md completo",
+    "Aprovação Claude Opus"
+  ],
+  "dependencias": [
+    "US-005"
+  ],
+  "estimativa": {
+    "estado": "confirmado",
+    "m": 2,
+    "o": 1,
+    "p": 3,
+    "unidade": "dias"
+  },
+  "id": "US-006",
+  "okr_ids": [
+    "O1.KR1"
+  ],
+  "pai_id": "EPIC-001",
+  "priorizacao": {
+    "business_value": 8,
+    "calibrado_em": "2026-11-16",
+    "confidence": 90,
+    "estado": "confirmado",
+    "impact": 2,
+    "reach": 90,
+    "risk_reduction": 7,
+    "time_criticality": 7
+  },
+  "responsavel": "cezar",
+  "schema_version": "1.0",
+  "status": "em_progresso",
+  "tipo": "story",
+  "titulo": "Fase F4 — Estratégia OKRs, agregação de portfólio e README v1.0"
+}

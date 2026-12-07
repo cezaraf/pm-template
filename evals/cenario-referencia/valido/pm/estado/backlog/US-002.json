@@ -1,0 +1,52 @@
+{
+  "alinhamento_okr": "indireto",
+  "atualizado_em": "2026-10-10T14:00:00Z",
+  "ciclo": "2026-C02",
+  "criado_em": "2026-09-03T11:00:00Z",
+  "criterios_aceite": [
+    "Painel exibe curva das últimas 24h de SpO2 e pressão arterial por paciente autenticado com RBAC."
+  ],
+  "dependencias": [
+    "US-001"
+  ],
+  "descricao": "Como médico plantonista, quero visualizar o histórico de sinais vitais das últimas 24h para decidir entre orientação remota ou encaminhamento.",
+  "estimativa": {
+    "estado": "confirmado",
+    "m": 6,
+    "o": 4,
+    "p": 10,
+    "unidade": "dias"
+  },
+  "ext_ref": null,
+  "id": "US-002",
+  "inicio_minimo_semana": 0,
+  "okr_ids": [
+    "O1.KR1",
+    "O1.KR2"
+  ],
+  "pai_id": "EPIC-001",
+  "priorizacao": {
+    "business_value": 8,
+    "calibrado_em": "2026-09-05",
+    "confidence": 80,
+    "estado": "confirmado",
+    "impact": 2,
+    "justificativa_confidence": "Depende do schema de telemetria entregue na US-001.",
+    "justificativa_impact": "Acelera a tomada de decisão médica após o alerta de triagem.",
+    "reach": 320,
+    "risk_reduction": 6,
+    "time_criticality": 7
+  },
+  "responsavel": "lucas",
+  "schema_version": "1.0",
+  "sdd_slug": "painel-sinais-24h",
+  "status": "em_progresso",
+  "tags": [
+    "painel",
+    "rbac"
+  ],
+  "tamanho_inicial": "M",
+  "tipo": "story",
+  "titulo": "Painel de histórico de sinais vitais (24h)",
+  "trilha_execucao": "software"
+}

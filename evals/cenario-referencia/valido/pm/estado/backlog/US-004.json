@@ -1,0 +1,48 @@
+{
+  "alinhamento_okr": "nao_alinhado",
+  "atualizado_em": "2026-10-05T15:00:00Z",
+  "ciclo": null,
+  "criado_em": "2026-09-05T10:00:00Z",
+  "criterios_aceite": [
+    "Gestora clínica exporta resumo mensal em PDF com dados anonimizados."
+  ],
+  "dependencias": [
+    "US-002"
+  ],
+  "descricao": "Como gestora clínica, quero exportar relatório gerencial mensal em PDF para arquivo interno da diretoria.",
+  "estimativa": {
+    "estado": "proposto",
+    "m": 4,
+    "o": 2,
+    "p": 7,
+    "unidade": "dias"
+  },
+  "ext_ref": null,
+  "id": "US-004",
+  "inicio_minimo_semana": 0,
+  "okr_ids": [],
+  "pai_id": "EPIC-001",
+  "priorizacao": {
+    "business_value": 3,
+    "calibrado_em": "2026-09-05",
+    "confidence": 80,
+    "estado": "proposto",
+    "impact": 0.5,
+    "justificativa_confidence": "Escopo simples de exportação sobre dados já disponíveis no painel.",
+    "justificativa_impact": "Comodidade administrativa sem efeito direto sobre resposta clínica ou reinternações.",
+    "reach": 10,
+    "risk_reduction": 2,
+    "time_criticality": 2
+  },
+  "responsavel": "lucas",
+  "schema_version": "1.0",
+  "sdd_slug": null,
+  "status": "backlog",
+  "tags": [
+    "relatorios"
+  ],
+  "tamanho_inicial": "P",
+  "tipo": "story",
+  "titulo": "Exportação mensal de relatório gerencial em PDF",
+  "trilha_execucao": "software"
+}

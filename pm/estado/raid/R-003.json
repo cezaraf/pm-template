@@ -1,0 +1,19 @@
+{
+  "bloqueador": false,
+  "criado_em": "2026-12-06T18:10:00Z",
+  "descricao": "Sinal vermelho apontado pelo próprio pmctl export snapshot na F2a (DEC-0001). Mitigação ativa via calibração incremental das fichas F2b e automação de evals.",
+  "dono": "cezar",
+  "id": "R-003",
+  "impacto": "alto",
+  "itens_afetados": [
+    "US-004",
+    "US-005",
+    "US-006"
+  ],
+  "plano_mitigacao": "Monitorar burn-down no fechamento da F2b; se P85 permanecer > prazo após F2b, rebaselinar M-001 formalmente.",
+  "probabilidade": "media",
+  "schema_version": "1.0",
+  "status": "aberto",
+  "tipo": "risco",
+  "titulo": "P85 de 2,07 semanas excede margem do marco M-001 (2026-12-20)"
+}

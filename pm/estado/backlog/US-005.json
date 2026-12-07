@@ -1,0 +1,40 @@
+{
+  "alinhamento_okr": "direto",
+  "ciclo": "2026-C05",
+  "criado_em": "2026-11-16T09:00:00Z",
+  "criterios_aceite": [
+    "Spike danger ci --text-only verde",
+    "Workflows endurecidos sem pull_request_target",
+    "Aprovação Claude Opus"
+  ],
+  "dependencias": [
+    "US-004"
+  ],
+  "estimativa": {
+    "estado": "confirmado",
+    "m": 2,
+    "o": 1,
+    "p": 4,
+    "unidade": "dias"
+  },
+  "id": "US-005",
+  "okr_ids": [
+    "O1.KR1"
+  ],
+  "pai_id": "EPIC-001",
+  "priorizacao": {
+    "business_value": 8,
+    "calibrado_em": "2026-11-16",
+    "confidence": 85,
+    "estado": "confirmado",
+    "impact": 2,
+    "reach": 80,
+    "risk_reduction": 9,
+    "time_criticality": 7
+  },
+  "responsavel": "agente-impl",
+  "schema_version": "1.0",
+  "status": "em_progresso",
+  "tipo": "story",
+  "titulo": "Fase F3 — Governança Danger.js endurecida, compliance e captura NL"
+}

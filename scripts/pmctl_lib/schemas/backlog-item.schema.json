@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pm-template.local/schemas/v1/backlog-item.schema.json",
+  "title": "Item de Backlog (1 arquivo por item)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "tipo",
+    "titulo",
+    "status",
+    "dependencias",
+    "okr_ids",
+    "criado_em"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^(EPIC|FEAT|US|TASK|BUG)-[0-9]{3,}$"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": ["epico", "feature", "story", "task", "bug"]
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 160
+    },
+    "descricao": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "backlog",
+        "refinando",
+        "pronto",
+        "em_progresso",
+        "bloqueado",
+        "concluido",
+        "descartado"
+      ]
+    },
+    "pai_id": {
+      "type": ["string", "null"],
+      "pattern": "^(EPIC|FEAT|US)-[0-9]{3,}$"
+    },
+    "responsavel": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "ciclo": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9]{4}-C[0-9]{2}$"
+    },
+    "trilha_execucao": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "inicio_minimo_semana": {
+      "type": ["number", "null"],
+      "minimum": 0
+    },
+    "okr_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^O[0-9]+\\.KR[0-9]+$"
+      }
+    },
+    "alinhamento_okr": {
+      "type": ["string", "null"],
+      "enum": [
+        "direto",
+        "indireto",
+        "nao_alinhado",
+        "epico_futuro_sem_okr",
+        null
+      ]
+    },
+    "dependencias": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(EPIC|FEAT|US|TASK|BUG)-[0-9]{3,}$"
+      }
+    },
+    "sdd_slug": {
+      "type": ["string", "null"],
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "ext_ref": {
+      "type": ["string", "null"],
+      "minLength": 2
+    },
+    "tamanho_inicial": {
+      "type": ["string", "null"],
+      "enum": ["P", "M", "G", "GG", null]
+    },
+    "estimativa": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["unidade", "o", "m", "p", "estado"],
+      "properties": {
+        "unidade": {
+          "type": "string",
+          "enum": ["dias", "semanas"]
+        },
+        "o": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "m": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "p": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "estado": {
+          "type": "string",
+          "enum": ["proposto", "confirmado"]
+        }
+      }
+    },
+    "priorizacao": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": [
+        "reach",
+        "impact",
+        "confidence",
+        "business_value",
+        "time_criticality",
+        "risk_reduction",
+        "calibrado_em",
+        "estado"
+      ],
+      "properties": {
+        "reach": {
+          "type": "number",
+          "minimum": 0
+        },
+        "impact": {
+          "type": "number",
+          "enum": [0.25, 0.5, 1, 2, 3]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "business_value": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "time_criticality": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "risk_reduction": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "calibrado_em": {
+          "type": "string",
+          "format": "date"
+        },
+        "estado": {
+          "type": "string",
+          "enum": ["proposto", "confirmado"]
+        },
+        "justificativa_impact": {
+          "type": "string"
+        },
+        "justificativa_confidence": {
+          "type": "string"
+        }
+      }
+    },
+    "criterios_aceite": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 3
+      }
+    },
+    "tags": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "criado_em": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "atualizado_em": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "bloqueador": false,
+  "criado_em": "2026-11-16T09:00:00Z",
+  "descricao": "Ao dogfoodar o pm-template na raiz do repositório, install.sh nunca pode copiar pm/estado ou pm/eventos do template para repos alvo.",
+  "dono": "agente-impl",
+  "id": "R-001",
+  "impacto": "alto",
+  "itens_afetados": [
+    "US-003"
+  ],
+  "plano_mitigacao": "install.sh copia explicitamente apenas prompts/, scripts/, templates/ e docs/; coberto por teste automatizado em test_f2a_installer.py.",
+  "probabilidade": "baixa",
+  "schema_version": "1.0",
+  "status": "mitigado",
+  "tipo": "risco",
+  "titulo": "Vazamento acidental do pm/ de dogfooding do template ao rodar install.sh"
+}

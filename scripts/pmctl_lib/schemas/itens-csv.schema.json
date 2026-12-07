@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pm-template.local/schemas/v1/itens-csv.schema.json",
+  "title": "Contrato de Linha de pm/metricas/itens.csv",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "item_id", "de", "para", "efetivo_em", "registrado_em", "origem"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "item_id": {
+      "type": "string",
+      "pattern": "^(EPIC|FEAT|US|TASK|BUG)-[0-9]{3,}$"
+    },
+    "de": {
+      "type": "string",
+      "enum": ["", "backlog", "refinando", "pronto", "em_progresso", "bloqueado", "concluido", "descartado"]
+    },
+    "para": {
+      "type": "string",
+      "enum": ["backlog", "refinando", "pronto", "em_progresso", "bloqueado", "concluido", "descartado"]
+    },
+    "efetivo_em": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "registrado_em": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "origem": {
+      "type": "string",
+      "enum": ["escopo", "fechar-ciclo", "capturar", "ingest", "sdd-sync", "ata", "setup", "priorizar", "planejar", "okrs", "revisao"]
+    }
+  }
+}

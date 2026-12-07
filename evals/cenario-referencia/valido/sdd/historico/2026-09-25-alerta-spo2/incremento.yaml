@@ -1,0 +1,19 @@
+id: alerta-spo2
+status: consolidado # proposto | especificado | em_execucao | consolidado | bloqueado
+rigor: large
+criado_em: 2026-09-14
+responsavel: "Rafael Nogueira"
+dominios:
+  - alertas
+  - telemetria
+contratos_lidos: []
+incremento_canonico:
+  brief: sdd/incrementos/alerta-spo2/brief.md
+  execucao: sdd/incrementos/alerta-spo2/execucao.md
+  impacto_contratual: sdd/incrementos/alerta-spo2/impacto-contratual/
+execucao:
+  compozy_workflow: .compozy/tasks/alerta-spo2
+  prd: .compozy/tasks/alerta-spo2/_prd.md
+  techspec: .compozy/tasks/alerta-spo2/_techspec.md
+fechamento:
+  target: sdd/historico/2026-09-25-alerta-spo2

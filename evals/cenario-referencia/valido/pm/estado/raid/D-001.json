@@ -1,0 +1,19 @@
+{
+  "atualizado_em": "2026-10-12T10:00:00Z",
+  "bloqueador": true,
+  "criado_em": "2026-09-04T12:00:00Z",
+  "descricao": "Lote inicial de 60 oxímetros Bluetooth v2 possui lead time de importação de 6 semanas; sem os dispositivos físicos, a US-003 não pode ser homologada em campo.",
+  "dono": "rafael",
+  "id": "D-001",
+  "impacto": "alto",
+  "itens_afetados": [
+    "US-003"
+  ],
+  "plano_mitigacao": "Construir simulador BLE com o contrato do fabricante para adiantar 70% da integração enquanto o lote chega.",
+  "prazo_esperado": "2026-10-28",
+  "probabilidade": "alta",
+  "schema_version": "1.0",
+  "status": "aberto",
+  "tipo": "dependencia",
+  "titulo": "Entrega do lote de oxímetros Bluetooth v2 pelo fornecedor"
+}

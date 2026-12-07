@@ -1,0 +1,14 @@
+{
+  "nome": "Mapa declarativo para exportação CSV de GitHub Issues / Projects",
+  "fonte": "github",
+  "colunas": {
+    "item_id": "id",
+    "status": "state",
+    "criado_em": "created_at",
+    "resolvido_em": "closed_at"
+  },
+  "mapa_status": {
+    "open": "backlog",
+    "closed": "concluido"
+  }
+}

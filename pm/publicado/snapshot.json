@@ -1,0 +1,52 @@
+{
+  "alocacoes_pessoas": [
+    {
+      "critico": true,
+      "nome": "Cezar",
+      "papel": "Product Owner / Arquiteto",
+      "pessoa_id": "cezar",
+      "pessoa_ref": "cezar"
+    },
+    {
+      "critico": true,
+      "nome": "Agente Implementador",
+      "papel": "Engenharia PM-as-Code",
+      "pessoa_id": "agente-impl",
+      "pessoa_ref": "agente-impl"
+    }
+  ],
+  "blockers_ativos": [],
+  "cadencia_dias": 7,
+  "cockpit": {
+    "dependencias_externas": "verde",
+    "escopo_entregas": "verde",
+    "fluxo_eficiencia": "vermelho",
+    "prontidao_marco": "amarelo",
+    "qualidade": "verde"
+  },
+  "forecast_resumo": {
+    "metodo": "beta_pert",
+    "p50_semanas": 1.46,
+    "p85_semanas": 1.65,
+    "p95_semanas": 1.76,
+    "seed": 42
+  },
+  "gerado_em": "2026-12-07T14:45:00Z",
+  "okrs_resumo": [
+    {
+      "kr_id": "O1.KR1",
+      "progresso_pct": 50.0,
+      "status": "ativo"
+    },
+    {
+      "kr_id": "O1.KR2",
+      "progresso_pct": 101.9,
+      "status": "atingido"
+    }
+  ],
+  "projeto_id": "pm-template",
+  "projeto_nome": "PM Template — Metodologia PM-as-Code",
+  "saude_geral": "vermelho",
+  "schema_version": "1.0",
+  "trilha": "squad"
+}

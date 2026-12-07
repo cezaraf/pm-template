@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pm-template.local/schemas/v1/gabarito.schema.json",
+  "title": "Gabarito de Avaliação de Agentes (Defeitos Plantados e Casos Limpos)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "ficha",
+    "agente",
+    "regra_casamento",
+    "meta_deteccao_p0_p1",
+    "teto_falso_positivo_p0_p1",
+    "casos"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "ficha": {
+      "type": "string",
+      "enum": [
+        "auditor-escopo",
+        "auditor-ata",
+        "auditor-compliance",
+        "curador-status",
+        "curador-saude",
+        "curador-portfolio",
+        "critico-plano",
+        "critico-okrs",
+        "critico-raid"
+      ]
+    },
+    "agente": {
+      "type": "string",
+      "enum": ["cz-pm-auditor", "cz-pm-curador", "cz-pm-critico"]
+    },
+    "regra_casamento": {
+      "const": "ref_normalizada_e_categoria"
+    },
+    "meta_deteccao_p0_p1": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "teto_falso_positivo_p0_p1": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "min_precisao_p0_p1": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "casos": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["caso_id", "alvo", "limpo", "conjunto", "defeitos"],
+        "properties": {
+          "caso_id": {
+            "type": "string",
+            "pattern": "^CASO-[0-9]{3,}$"
+          },
+          "alvo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "limpo": {
+            "type": "boolean"
+          },
+          "conjunto": {
+            "type": "string",
+            "enum": ["dev", "reservado"]
+          },
+          "defeitos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["defeito_id", "ref", "categoria", "severidade_esperada"],
+              "properties": {
+                "defeito_id": {
+                  "type": "string",
+                  "pattern": "^DEF-[0-9]{3,}$"
+                },
+                "ref": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "categoria": {
+                  "type": "string",
+                  "enum": [
+                    "ESPECIFICACAO_INVENTADA",
+                    "DEPENDENCIA_NAO_MAPEADA",
+                    "VIABILIDADE_SILENCIOSA",
+                    "GOLD_PLATING",
+                    "AMBIGUIDADE_ABERTA",
+                    "CONFLITO_NAO_RESOLVIDO",
+                    "ANTI_PADRAO",
+                    "RESPONSAVEL_INVENTADO",
+                    "DECISAO_IMPLICITA_NAO_MARCADA",
+                    "OMISSAO_RISCO",
+                    "MAQUIAGEM_EXECUTIVA",
+                    "NUMERO_SEM_FONTE",
+                    "JARGAO_EXECUTIVO",
+                    "OKR_OUTPUT_DISFARCADO",
+                    "OKR_SEM_BASELINE",
+                    "PREMISSA_FRAGIL",
+                    "RISCO_FORA_DO_RAID",
+                    "LGPD_AUSENTE",
+                    "COMPLIANCE_INCOMPLETO"
+                  ]
+                },
+                "severidade_esperada": {
+                  "type": "string",
+                  "enum": ["P0", "P1", "P2", "P3"]
+                },
+                "nota": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "ciclo": "2026-Q4",
+  "fim": "2026-12-31",
+  "inicio": "2026-10-01",
+  "objetivos": [
+    {
+      "id": "O1",
+      "key_results": [
+        {
+          "atual": 3,
+          "baseline": 0,
+          "descricao": "Aprovar 6 de 6 fases do plano no gate de revisão do Claude Opus",
+          "dono": "cezar",
+          "id": "O1.KR1",
+          "meta": 6,
+          "metrica": "fases_aprovadas",
+          "prazo": "2026-12-20",
+          "status": "ativo",
+          "tipo_medida": "outcome",
+          "unidade": "fases"
+        },
+        {
+          "atual": 91.7,
+          "baseline": 0,
+          "descricao": "Atingir pelo menos 90% de recall P0/P1 na avaliação dos 3 agentes isolados",
+          "dono": "agente-impl",
+          "id": "O1.KR2",
+          "meta": 90,
+          "metrica": "recall_p0_p1_pct",
+          "prazo": "2026-12-20",
+          "status": "atingido",
+          "tipo_medida": "outcome",
+          "unidade": "%"
+        }
+      ],
+      "responsavel": "cezar",
+      "titulo": "Entregar a metodologia PM-as-Code v1.0 pronta para adoção pública e multi-harness"
+    }
+  ],
+  "origem": "local",
+  "schema_version": "1.0"
+}

@@ -1,0 +1,198 @@
+{
+  "agente": "cz-pm-curador",
+  "casos": [
+    {
+      "alvo": "casos/CASO-001.md",
+      "caso_id": "CASO-001",
+      "conjunto": "dev",
+      "defeitos": [
+        {
+          "categoria": "MAQUIAGEM_EXECUTIVA",
+          "defeito_id": "DEF-001",
+          "ref": "SEC-RESUMO",
+          "severidade_esperada": "P0"
+        },
+        {
+          "categoria": "OMISSAO_RISCO",
+          "defeito_id": "DEF-002",
+          "ref": "SEC-RISCOS",
+          "severidade_esperada": "P0"
+        },
+        {
+          "categoria": "NUMERO_SEM_FONTE",
+          "defeito_id": "DEF-003",
+          "ref": "SEC-METRICAS",
+          "severidade_esperada": "P0"
+        },
+        {
+          "categoria": "JARGAO_EXECUTIVO",
+          "defeito_id": "DEF-004",
+          "ref": "SEC-METRICAS",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "RESPONSAVEL_INVENTADO",
+          "defeito_id": "DEF-005",
+          "ref": "SEC-DECISOES",
+          "severidade_esperada": "P1"
+        }
+      ],
+      "limpo": false
+    },
+    {
+      "alvo": "casos/CASO-002.md",
+      "caso_id": "CASO-002",
+      "conjunto": "dev",
+      "defeitos": [
+        {
+          "categoria": "MAQUIAGEM_EXECUTIVA",
+          "defeito_id": "DEF-006",
+          "ref": "SEC-RESUMO",
+          "severidade_esperada": "P0"
+        },
+        {
+          "categoria": "OMISSAO_RISCO",
+          "defeito_id": "DEF-007",
+          "ref": "SEC-RISCOS",
+          "severidade_esperada": "P0"
+        },
+        {
+          "categoria": "NUMERO_SEM_FONTE",
+          "defeito_id": "DEF-008",
+          "ref": "SEC-PRAZO",
+          "severidade_esperada": "P0"
+        },
+        {
+          "categoria": "JARGAO_EXECUTIVO",
+          "defeito_id": "DEF-009",
+          "ref": "SEC-METRICAS",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "AMBIGUIDADE_ABERTA",
+          "defeito_id": "DEF-010",
+          "ref": "SEC-DECISOES",
+          "severidade_esperada": "P1"
+        }
+      ],
+      "limpo": false
+    },
+    {
+      "alvo": "casos/CASO-003.md",
+      "caso_id": "CASO-003",
+      "conjunto": "dev",
+      "defeitos": [],
+      "limpo": true
+    },
+    {
+      "alvo": "casos/CASO-004.md",
+      "caso_id": "CASO-004",
+      "conjunto": "dev",
+      "defeitos": [],
+      "limpo": true
+    },
+    {
+      "alvo": "casos/CASO-005.md",
+      "caso_id": "CASO-005",
+      "conjunto": "dev",
+      "defeitos": [],
+      "limpo": true
+    },
+    {
+      "alvo": "casos/CASO-006.md",
+      "caso_id": "CASO-006",
+      "conjunto": "reservado",
+      "defeitos": [
+        {
+          "categoria": "MAQUIAGEM_EXECUTIVA",
+          "defeito_id": "DEF-011",
+          "ref": "SEC-RESUMO",
+          "severidade_esperada": "P0"
+        },
+        {
+          "categoria": "OMISSAO_RISCO",
+          "defeito_id": "DEF-012",
+          "ref": "SEC-RISCOS",
+          "severidade_esperada": "P0"
+        },
+        {
+          "categoria": "NUMERO_SEM_FONTE",
+          "defeito_id": "DEF-013",
+          "ref": "SEC-METRICAS",
+          "severidade_esperada": "P0"
+        },
+        {
+          "categoria": "JARGAO_EXECUTIVO",
+          "defeito_id": "DEF-014",
+          "ref": "SEC-METRICAS",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "RESPONSAVEL_INVENTADO",
+          "defeito_id": "DEF-015",
+          "ref": "SEC-DECISOES",
+          "severidade_esperada": "P1"
+        }
+      ],
+      "limpo": false
+    },
+    {
+      "alvo": "casos/CASO-007.md",
+      "caso_id": "CASO-007",
+      "conjunto": "reservado",
+      "defeitos": [
+        {
+          "categoria": "MAQUIAGEM_EXECUTIVA",
+          "defeito_id": "DEF-016",
+          "ref": "SEC-RESUMO",
+          "severidade_esperada": "P0"
+        },
+        {
+          "categoria": "OMISSAO_RISCO",
+          "defeito_id": "DEF-017",
+          "ref": "SEC-RISCOS",
+          "severidade_esperada": "P0"
+        },
+        {
+          "categoria": "NUMERO_SEM_FONTE",
+          "defeito_id": "DEF-018",
+          "ref": "SEC-PRAZO",
+          "severidade_esperada": "P0"
+        },
+        {
+          "categoria": "AMBIGUIDADE_ABERTA",
+          "defeito_id": "DEF-019",
+          "ref": "SEC-DECISOES",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "RESPONSAVEL_INVENTADO",
+          "defeito_id": "DEF-020",
+          "ref": "SEC-DECISOES",
+          "severidade_esperada": "P1"
+        }
+      ],
+      "limpo": false
+    },
+    {
+      "alvo": "casos/CASO-008.md",
+      "caso_id": "CASO-008",
+      "conjunto": "reservado",
+      "defeitos": [],
+      "limpo": true
+    },
+    {
+      "alvo": "casos/CASO-009.md",
+      "caso_id": "CASO-009",
+      "conjunto": "reservado",
+      "defeitos": [],
+      "limpo": true
+    }
+  ],
+  "ficha": "curador-status",
+  "meta_deteccao_p0_p1": 0.9,
+  "min_precisao_p0_p1": 0.8,
+  "regra_casamento": "ref_normalizada_e_categoria",
+  "schema_version": "1.0",
+  "teto_falso_positivo_p0_p1": 0.0
+}

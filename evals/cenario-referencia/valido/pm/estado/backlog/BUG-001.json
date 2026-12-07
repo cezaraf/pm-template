@@ -1,0 +1,49 @@
+{
+  "alinhamento_okr": "direto",
+  "atualizado_em": "2026-10-14T11:00:00Z",
+  "ciclo": "2026-C02",
+  "criado_em": "2026-10-13T17:00:00Z",
+  "criterios_aceite": [
+    "Dispositivos v1 com firmware 1.4 disparam alertas de SpO2 corretamente sem descarte silencioso."
+  ],
+  "dependencias": [],
+  "descricao": "Filtro de validação de payload descarta leituras de SpO2 dos 48 oxímetros v1 com firmware 1.4.",
+  "estimativa": {
+    "estado": "confirmado",
+    "m": 2,
+    "o": 1,
+    "p": 4,
+    "unidade": "dias"
+  },
+  "ext_ref": null,
+  "id": "BUG-001",
+  "inicio_minimo_semana": 0,
+  "okr_ids": [
+    "O1.KR1"
+  ],
+  "pai_id": "EPIC-001",
+  "priorizacao": {
+    "business_value": 10,
+    "calibrado_em": "2026-10-14",
+    "confidence": 95,
+    "estado": "confirmado",
+    "impact": 3,
+    "justificativa_confidence": "Bug reproduzido em staging com logs de payload do firmware 1.4.",
+    "justificativa_impact": "Afeta 48 pacientes monitorados em produção agora.",
+    "reach": 48,
+    "risk_reduction": 10,
+    "time_criticality": 10
+  },
+  "responsavel": "camila",
+  "schema_version": "1.0",
+  "sdd_slug": null,
+  "status": "em_progresso",
+  "tags": [
+    "critico",
+    "firmware-v1"
+  ],
+  "tamanho_inicial": "P",
+  "tipo": "bug",
+  "titulo": "Descarte silencioso de alertas SpO2 em oxímetros firmware 1.4",
+  "trilha_execucao": "software"
+}

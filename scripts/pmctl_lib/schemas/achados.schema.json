@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pm-template.local/schemas/v1/achados.schema.json",
+  "title": "Contrato Estruturado de Achados dos Agentes Isolados",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "agente",
+    "ficha",
+    "alvo",
+    "veredito",
+    "achados",
+    "resumo"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "agente": {
+      "type": "string",
+      "enum": ["cz-pm-auditor", "cz-pm-curador", "cz-pm-critico"]
+    },
+    "ficha": {
+      "type": "string",
+      "enum": [
+        "auditor-escopo",
+        "auditor-ata",
+        "auditor-compliance",
+        "curador-status",
+        "curador-saude",
+        "curador-portfolio",
+        "critico-plano",
+        "critico-okrs",
+        "critico-raid"
+      ]
+    },
+    "alvo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "veredito": {
+      "type": "string",
+      "enum": ["APROVADO", "PRECISA_AJUSTES", "BLOQUEADO"]
+    },
+    "achados": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "ref", "categoria", "severidade", "evidencia", "correcao"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AUD-[0-9]{3,}$"
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "categoria": {
+            "type": "string",
+            "enum": [
+              "ESPECIFICACAO_INVENTADA",
+              "DEPENDENCIA_NAO_MAPEADA",
+              "VIABILIDADE_SILENCIOSA",
+              "GOLD_PLATING",
+              "AMBIGUIDADE_ABERTA",
+              "CONFLITO_NAO_RESOLVIDO",
+              "ANTI_PADRAO",
+              "RESPONSAVEL_INVENTADO",
+              "DECISAO_IMPLICITA_NAO_MARCADA",
+              "OMISSAO_RISCO",
+              "MAQUIAGEM_EXECUTIVA",
+              "NUMERO_SEM_FONTE",
+              "JARGAO_EXECUTIVO",
+              "OKR_OUTPUT_DISFARCADO",
+              "OKR_SEM_BASELINE",
+              "PREMISSA_FRAGIL",
+              "RISCO_FORA_DO_RAID",
+              "LGPD_AUSENTE",
+              "COMPLIANCE_INCOMPLETO"
+            ]
+          },
+          "severidade": {
+            "type": "string",
+            "enum": ["P0", "P1", "P2", "P3"]
+          },
+          "evidencia": {
+            "type": "string",
+            "minLength": 5
+          },
+          "correcao": {
+            "type": "string",
+            "minLength": 5
+          }
+        }
+      }
+    },
+    "resumo": {
+      "type": "string",
+      "minLength": 5
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "capacidade_fator_inicial": 0.65,
+  "cockpit": {
+    "dimensoes": {
+      "dependencias_externas": {
+        "amarelo_a_partir_de": 1,
+        "metrica": "blockers_externos_com_dono",
+        "sentido": "maior_pior",
+        "vermelho_a_partir_de": 2
+      },
+      "escopo_entregas": {
+        "amarelo_a_partir_de": 0.8,
+        "metrica": "taxa_entrega_ciclo",
+        "sentido": "menor_pior",
+        "vermelho_a_partir_de": 0.6
+      },
+      "fluxo_eficiencia": {
+        "amarelo_a_partir_de": 7.5,
+        "metrica": "lead_time_medio_dias",
+        "sentido": "maior_pior",
+        "vermelho_a_partir_de": 10.0
+      },
+      "prontidao_marco": {
+        "amarelo_a_partir_de": 0.9,
+        "metrica": "razao_p85_sobre_prazo_marco",
+        "sentido": "maior_pior",
+        "vermelho_a_partir_de": 1.0
+      },
+      "qualidade": {
+        "amarelo_a_partir_de": 1,
+        "metrica": "ciclos_consecutivos_saldo_bugs_positivo",
+        "sentido": "maior_pior",
+        "vermelho_a_partir_de": 2
+      }
+    },
+    "metricas_requerem_inicio": [
+      "cycle_time_medio_dias",
+      "wip_parado_itens"
+    ],
+    "scope_creep_max_itens": 1,
+    "tendencia_min_ciclos": 2,
+    "wip_max_por_dev": 2,
+    "wip_parado_dias": 5
+  },
+  "compliance": {
+    "max_bloqueadores": 5,
+    "max_informativos": 4,
+    "max_operacionais": 5,
+    "max_total": 14
+  },
+  "dias_uteis_por_semana": 5,
+  "fluxo": {
+    "status_excluidos": [
+      "descartado"
+    ],
+    "status_fim": [
+      "concluido"
+    ],
+    "status_inicio": [
+      "em_progresso"
+    ],
+    "transicoes_permitidas": {
+      "backlog": [
+        "refinando",
+        "pronto",
+        "em_progresso",
+        "bloqueado",
+        "descartado"
+      ],
+      "bloqueado": [
+        "backlog",
+        "pronto",
+        "em_progresso",
+        "descartado"
+      ],
+      "concluido": [
+        "em_progresso"
+      ],
+      "descartado": [
+        "backlog"
+      ],
+      "em_progresso": [
+        "bloqueado",
+        "concluido",
+        "pronto",
+        "descartado"
+      ],
+      "pronto": [
+        "backlog",
+        "em_progresso",
+        "bloqueado",
+        "descartado"
+      ],
+      "refinando": [
+        "backlog",
+        "pronto",
+        "bloqueado",
+        "descartado"
+      ]
+    }
+  },
+  "forecast": {
+    "iteracoes_mc": 10000,
+    "limite_alta_incerteza_pct": 30,
+    "limite_otimismo_fator": 1.5,
+    "minimo_amostras_throughput": 6,
+    "percentis": [
+      50,
+      85,
+      95
+    ],
+    "tipos_throughput": [
+      "story",
+      "task",
+      "bug"
+    ]
+  },
+  "horas_por_dia_util": 6,
+  "portfolio": {
+    "amarelo_min_proporcional": 0.4,
+    "max_idade_snapshot_dias": 14,
+    "max_pautas_reuniao": 3,
+    "verde_min_proporcional": 0.6
+  },
+  "pr_check": {
+    "arquivos_criticos": [
+      "src/integrations/",
+      "src/security/",
+      "src/auth/",
+      "src/privacy/"
+    ],
+    "id_regex": "\\b(EPIC|FEAT|US|TASK|BUG)-[0-9]{3,}\\b|sdd/incrementos/[a-z0-9-]+",
+    "max_linhas_pr": 500,
+    "max_queda_cobertura_pp": 5,
+    "min_aprovadores_critico": 2,
+    "min_descricao_chars": 30
+  },
+  "priorizacao": {
+    "dias_por_pessoa_mes": 20,
+    "job_size_max_dias": 20,
+    "limite_confidence_alerta": 70,
+    "limite_divergencia_rank": 3,
+    "tshirt_para_dias": {
+      "G": 10,
+      "GG": 20,
+      "M": 5,
+      "P": 2
+    }
+  },
+  "schema_version": "1.0",
+  "status_reports": {
+    "executivo_max_palavras": 120,
+    "executivo_min_palavras": 80,
+    "gestor_max_decisoes": 2,
+    "gestor_max_palavras": 200,
+    "gestor_min_palavras": 150,
+    "tecnico_max_palavras": 250,
+    "tecnico_min_palavras": 150,
+    "termos_proibidos_executivo": [
+      "story points",
+      "velocity",
+      "lead time",
+      "cycle time",
+      "wip",
+      "pull request",
+      "refactor",
+      "refatoracao",
+      "sp"
+    ]
+  }
+}

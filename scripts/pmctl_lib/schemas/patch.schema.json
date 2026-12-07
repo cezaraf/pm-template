@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pm-template.local/schemas/v1/patch.schema.json",
+  "title": "Patch Estruturado para pmctl apply",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "origem", "operacoes"],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "origem": {
+      "type": "string",
+      "enum": ["escopo", "fechar-ciclo", "capturar", "ingest", "sdd-sync", "ata", "setup", "priorizar", "planejar", "okrs", "revisao"]
+    },
+    "efetivo_em": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "operacoes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["op", "entidade"],
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": ["upsert", "update_fields", "delete"]
+          },
+          "entidade": {
+            "type": "string",
+            "enum": ["projeto", "regras", "okrs", "backlog", "raid"]
+          },
+          "id": {
+            "type": ["string", "null"],
+            "minLength": 1
+          },
+          "efetivo_em": {
+            "type": ["string", "null"],
+            "format": "date-time"
+          },
+          "esperado": {
+            "type": ["object", "null"]
+          },
+          "dados": {
+            "type": ["object", "null"]
+          }
+        }
+      }
+    }
+  }
+}

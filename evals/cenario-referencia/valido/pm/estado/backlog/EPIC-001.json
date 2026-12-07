@@ -1,0 +1,33 @@
+{
+  "alinhamento_okr": "direto",
+  "atualizado_em": "2026-10-15T12:00:00Z",
+  "ciclo": null,
+  "criado_em": "2026-09-02T10:00:00Z",
+  "criterios_aceite": [
+    "Alertas críticos de SpO2 abaixo de 90% chegam ao painel da enfermagem em canal seguro e auditável."
+  ],
+  "dependencias": [],
+  "descricao": "Capacidade completa de detecção e resposta a eventos críticos de oximetria e pressão arterial domiciliar.",
+  "estimativa": null,
+  "ext_ref": null,
+  "id": "EPIC-001",
+  "inicio_minimo_semana": 0,
+  "okr_ids": [
+    "O1.KR1",
+    "O1.KR2"
+  ],
+  "pai_id": null,
+  "priorizacao": null,
+  "responsavel": "rafael",
+  "schema_version": "1.0",
+  "sdd_slug": null,
+  "status": "em_progresso",
+  "tags": [
+    "monitoramento",
+    "mvp"
+  ],
+  "tamanho_inicial": "GG",
+  "tipo": "epico",
+  "titulo": "Monitoramento Clínico e Alertas Críticos",
+  "trilha_execucao": "software"
+}

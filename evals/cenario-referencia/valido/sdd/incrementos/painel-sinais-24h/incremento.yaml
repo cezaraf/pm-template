@@ -1,0 +1,19 @@
+id: painel-sinais-24h
+status: em_execucao # proposto | especificado | em_execucao | consolidado | bloqueado
+rigor: medium
+criado_em: 2026-10-05
+responsavel: "Lucas Andrade"
+dominios:
+  - painel-clinico
+contratos_lidos:
+  - sdd/contratos/telemetria/contrato.md
+incremento_canonico:
+  brief: sdd/incrementos/painel-sinais-24h/brief.md
+  execucao: sdd/incrementos/painel-sinais-24h/execucao.md
+  impacto_contratual: sdd/incrementos/painel-sinais-24h/impacto-contratual/
+execucao:
+  compozy_workflow: .compozy/tasks/painel-sinais-24h
+  prd: .compozy/tasks/painel-sinais-24h/_prd.md
+  techspec: .compozy/tasks/painel-sinais-24h/_techspec.md
+fechamento:
+  target: sdd/historico/YYYY-MM-DD-painel-sinais-24h

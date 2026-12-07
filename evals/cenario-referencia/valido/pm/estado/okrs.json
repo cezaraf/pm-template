@@ -1,0 +1,43 @@
+{
+  "ciclo": "2026-Q4",
+  "fim": "2026-12-31",
+  "importado_de": null,
+  "inicio": "2026-09-01",
+  "objetivos": [
+    {
+      "id": "O1",
+      "key_results": [
+        {
+          "atual": 11,
+          "baseline": 18,
+          "descricao": "Reduzir o tempo mediano de resposta da triagem a alertas críticos de SpO2 de 18 para 6 minutos até 31/12/2026",
+          "dono": "Dra. Helena Vasconcelos",
+          "id": "O1.KR1",
+          "meta": 6,
+          "metrica": "tempo_mediano_resposta_spo2_min",
+          "prazo": "2026-12-31",
+          "status": "ativo",
+          "tipo_medida": "outcome",
+          "unidade": "minutos"
+        },
+        {
+          "atual": 10.5,
+          "baseline": 12,
+          "descricao": "Reduzir a taxa trimestral de reinternações evitáveis de pacientes crônicos de 12% para 10% até 31/12/2026",
+          "dono": "Dra. Helena Vasconcelos",
+          "id": "O1.KR2",
+          "meta": 10,
+          "metrica": "taxa_reinternacao_evitavel_pct",
+          "prazo": "2026-12-31",
+          "status": "ativo",
+          "tipo_medida": "outcome",
+          "unidade": "%"
+        }
+      ],
+      "responsavel": "Dra. Helena Vasconcelos",
+      "titulo": "Aumentar a segurança clínica no acompanhamento domiciliar de pacientes crônicos"
+    }
+  ],
+  "origem": "local",
+  "schema_version": "1.0"
+}

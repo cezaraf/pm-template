@@ -1,0 +1,206 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pm-template.local/schemas/v1/projeto.schema.json",
+  "title": "Projeto PM-as-Code",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "nome",
+    "modo",
+    "trilha",
+    "fuso_horario",
+    "cadencia",
+    "gatilhos",
+    "time",
+    "stakeholders",
+    "criado_em"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+    },
+    "nome": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 120
+    },
+    "descricao": {
+      "type": "string",
+      "maxLength": 500
+    },
+    "modo": {
+      "type": "string",
+      "enum": ["integrado", "standalone", "portfolio"]
+    },
+    "trilha": {
+      "type": "string",
+      "enum": ["lean", "squad", "programa"]
+    },
+    "fuso_horario": {
+      "type": "string",
+      "pattern": "^(?:[A-Za-z_]+(?:/[A-Za-z0-9_+-]+){1,2}|UTC)$"
+    },
+    "cadencia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo", "duracao_dias"],
+      "properties": {
+        "tipo": {
+          "type": "string",
+          "enum": ["sprint", "semanal", "quinzenal"]
+        },
+        "duracao_dias": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 42
+        }
+      }
+    },
+    "gatilhos": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dados_pessoais", "prazo_regulatorio", "dependencia_externa"],
+      "properties": {
+        "dados_pessoais": {
+          "type": "boolean"
+        },
+        "prazo_regulatorio": {
+          "type": "boolean"
+        },
+        "dependencia_externa": {
+          "type": "boolean"
+        }
+      }
+    },
+    "time": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "nome", "papel", "capacidade_nominal_horas_ciclo"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]{1,40}$"
+          },
+          "pessoa_ref": {
+            "type": ["string", "null"],
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,60}$"
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 2
+          },
+          "papel": {
+            "type": "string",
+            "minLength": 2
+          },
+          "foco": {
+            "type": "string"
+          },
+          "capacidade_nominal_horas_ciclo": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 320
+          }
+        }
+      }
+    },
+    "stakeholders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["nome", "papel", "tipo"],
+        "properties": {
+          "nome": {
+            "type": "string",
+            "minLength": 2
+          },
+          "papel": {
+            "type": "string",
+            "minLength": 2
+          },
+          "tipo": {
+            "type": "string",
+            "enum": ["negocio", "tecnico", "usuario_final", "juridico_compliance", "executivo"]
+          }
+        }
+      }
+    },
+    "marcos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "titulo", "data_alvo"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^M-[0-9]{3,}$"
+          },
+          "titulo": {
+            "type": "string",
+            "minLength": 2
+          },
+          "data_alvo": {
+            "type": "string",
+            "format": "date"
+          },
+          "critico": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "fonte_por_campo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": { "type": "string", "enum": ["git", "jira", "github", "linear"] },
+        "responsavel": { "type": "string", "enum": ["git", "jira", "github", "linear"] },
+        "ciclo": { "type": "string", "enum": ["git", "jira", "github", "linear"] },
+        "estimativa": { "type": "string", "enum": ["git", "jira", "github", "linear"] },
+        "priorizacao": { "type": "string", "enum": ["git", "jira", "github", "linear"] },
+        "dependencias": { "type": "string", "enum": ["git", "jira", "github", "linear"] },
+        "okr_ids": { "type": "string", "enum": ["git", "jira", "github", "linear"] }
+      }
+    },
+    "projetos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "nome", "path"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"
+          },
+          "nome": {
+            "type": "string",
+            "minLength": 2
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "criado_em": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "atualizado_em": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

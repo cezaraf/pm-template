@@ -1,0 +1,58 @@
+{
+  "cadencia": {
+    "duracao_dias": 7,
+    "tipo": "semanal"
+  },
+  "criado_em": "2026-11-16T09:00:00Z",
+  "descricao": "Metodologia de gestão de projetos as code (Markdown + JSON + Git + pmctl Python stdlib) com revisão multi-agente.",
+  "fonte_por_campo": {
+    "status": "git"
+  },
+  "fuso_horario": "America/Sao_Paulo",
+  "gatilhos": {
+    "dados_pessoais": false,
+    "dependencia_externa": false,
+    "prazo_regulatorio": false
+  },
+  "id": "pm-template",
+  "marcos": [
+    {
+      "critico": true,
+      "data_alvo": "2026-12-20",
+      "id": "M-001",
+      "titulo": "Release v1.0 pm-template"
+    }
+  ],
+  "modo": "standalone",
+  "nome": "PM Template — Metodologia PM-as-Code",
+  "schema_version": "1.0",
+  "stakeholders": [
+    {
+      "nome": "Cezar",
+      "papel": "Sponsor & Reviewer",
+      "tipo": "executivo"
+    },
+    {
+      "nome": "Claude Opus",
+      "papel": "Revisor Adversarial de Fase",
+      "tipo": "tecnico"
+    }
+  ],
+  "time": [
+    {
+      "capacidade_nominal_horas_ciclo": 40,
+      "id": "cezar",
+      "nome": "Cezar",
+      "papel": "Product Owner / Arquiteto",
+      "pessoa_ref": "cezar"
+    },
+    {
+      "capacidade_nominal_horas_ciclo": 40,
+      "id": "agente-impl",
+      "nome": "Agente Implementador",
+      "papel": "Engenharia PM-as-Code",
+      "pessoa_ref": "agente-impl"
+    }
+  ],
+  "trilha": "squad"
+}

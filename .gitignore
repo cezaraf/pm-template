@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+node_modules/
+.DS_Store
+
+# Áreas temporárias e regeneráveis da metodologia PM-as-Code
+pm/.staging/
+pm/visoes/

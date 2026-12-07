@@ -1,0 +1,20 @@
+{
+  "nome": "Mapa declarativo para exportação CSV padrão do Jira",
+  "fonte": "jira",
+  "nota": "A exportação CSV padrão do Jira traz Created e Resolved (Lead Time), mas não histórico de transições (Cycle Time fica ⚪ sem dado).",
+  "colunas": {
+    "item_id": "Issue key",
+    "status": "Status",
+    "criado_em": "Created",
+    "resolvido_em": "Resolved"
+  },
+  "mapa_status": {
+    "To Do": "backlog",
+    "A fazer": "backlog",
+    "In Progress": "em_progresso",
+    "Em andamento": "em_progresso",
+    "Done": "concluido",
+    "Feito": "concluido",
+    "Blocked": "bloqueado"
+  }
+}

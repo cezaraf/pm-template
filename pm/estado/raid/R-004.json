@@ -1,0 +1,18 @@
+{
+  "bloqueador": false,
+  "criado_em": "2026-12-06T19:15:00Z",
+  "descricao": "Itens P2 registrados pela revisão Claude Opus na aprovação F2a: verificação de fechamento.md no next, trilha versionada para [A CONFIRMAR], validação manual nos 4 harnesses e vínculo de .feature no validate.",
+  "dono": "agente-impl",
+  "id": "R-004",
+  "impacto": "medio",
+  "itens_afetados": [
+    "US-004",
+    "US-005"
+  ],
+  "plano_mitigacao": "Endereçar checklist multi-harness e avaliação dos 3 agentes na F2b e incorporar demais melhorias no backlog v1.1/F3.",
+  "probabilidade": "media",
+  "schema_version": "1.0",
+  "status": "aberto",
+  "tipo": "risco",
+  "titulo": "Pendências P2 herdadas da revisão F2a (fechamento parcial, perguntas em .staging, fumaça multi-harness)"
+}

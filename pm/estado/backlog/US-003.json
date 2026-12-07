@@ -1,0 +1,40 @@
+{
+  "alinhamento_okr": "direto",
+  "ciclo": "2026-C03",
+  "criado_em": "2026-11-16T09:00:00Z",
+  "criterios_aceite": [
+    "install.sh idempotente e sem vazamento de pm/ do template",
+    "6 prompts core validados",
+    "Aprovação Claude Opus"
+  ],
+  "dependencias": [
+    "US-002"
+  ],
+  "estimativa": {
+    "estado": "confirmado",
+    "m": 2,
+    "o": 1,
+    "p": 3,
+    "unidade": "dias"
+  },
+  "id": "US-003",
+  "okr_ids": [
+    "O1.KR1"
+  ],
+  "pai_id": "EPIC-001",
+  "priorizacao": {
+    "business_value": 9,
+    "calibrado_em": "2026-11-16",
+    "confidence": 90,
+    "estado": "confirmado",
+    "impact": 3,
+    "reach": 100,
+    "risk_reduction": 8,
+    "time_criticality": 9
+  },
+  "responsavel": "agente-impl",
+  "schema_version": "1.0",
+  "status": "concluido",
+  "tipo": "story",
+  "titulo": "Fase F2a — Instalador 4 harnesses, ciclo core e dogfooding"
+}

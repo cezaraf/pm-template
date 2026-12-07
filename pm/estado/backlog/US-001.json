@@ -1,0 +1,37 @@
+{
+  "alinhamento_okr": "direto",
+  "ciclo": "2026-C01",
+  "criado_em": "2026-11-16T09:00:00Z",
+  "criterios_aceite": [
+    "12 JSON Schemas 2020-12 válidos com teste diferencial",
+    "Aprovação Claude Opus"
+  ],
+  "dependencias": [],
+  "estimativa": {
+    "estado": "confirmado",
+    "m": 2,
+    "o": 1,
+    "p": 3,
+    "unidade": "dias"
+  },
+  "id": "US-001",
+  "okr_ids": [
+    "O1.KR1"
+  ],
+  "pai_id": "EPIC-001",
+  "priorizacao": {
+    "business_value": 10,
+    "calibrado_em": "2026-11-16",
+    "confidence": 95,
+    "estado": "confirmado",
+    "impact": 3,
+    "reach": 100,
+    "risk_reduction": 10,
+    "time_criticality": 10
+  },
+  "responsavel": "agente-impl",
+  "schema_version": "1.0",
+  "status": "concluido",
+  "tipo": "story",
+  "titulo": "Fase F0 — Fundação, contratos e 12 JSON Schemas v1"
+}

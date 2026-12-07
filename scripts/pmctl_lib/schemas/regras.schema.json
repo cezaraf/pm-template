@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pm-template.local/schemas/v1/regras.schema.json",
+  "title": "Regras e Limiares Calibráveis do Projeto",
+  "$defs": {
+    "dimensao_cockpit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metrica", "amarelo_a_partir_de", "vermelho_a_partir_de", "sentido"],
+      "properties": {
+        "metrica": {
+          "type": "string",
+          "enum": [
+            "lead_time_medio_dias",
+            "cycle_time_medio_dias",
+            "ciclos_consecutivos_saldo_bugs_positivo",
+            "blockers_externos_com_dono",
+            "taxa_entrega_ciclo",
+            "razao_p85_sobre_prazo_marco",
+            "wip_parado_itens",
+            "scope_creep_itens"
+          ]
+        },
+        "amarelo_a_partir_de": { "type": "number" },
+        "vermelho_a_partir_de": { "type": "number" },
+        "sentido": { "type": "string", "enum": ["maior_pior", "menor_pior"] }
+      }
+    },
+    "lista_status": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["backlog", "refinando", "pronto", "em_progresso", "bloqueado", "concluido", "descartado"]
+      }
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "capacidade_fator_inicial",
+    "dias_uteis_por_semana",
+    "fluxo",
+    "cockpit",
+    "forecast",
+    "priorizacao",
+    "status_reports",
+    "compliance",
+    "pr_check",
+    "portfolio"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "capacidade_fator_inicial": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1
+    },
+    "horas_por_dia_util": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 12
+    },
+    "dias_uteis_por_semana": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 7
+    },
+    "fluxo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status_inicio", "status_fim", "status_excluidos", "transicoes_permitidas"],
+      "properties": {
+        "status_inicio": { "$ref": "#/$defs/lista_status" },
+        "status_fim": { "$ref": "#/$defs/lista_status" },
+        "status_excluidos": { "$ref": "#/$defs/lista_status" },
+        "transicoes_permitidas": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["backlog", "refinando", "pronto", "em_progresso", "bloqueado", "concluido", "descartado"],
+          "properties": {
+            "backlog": { "$ref": "#/$defs/lista_status" },
+            "refinando": { "$ref": "#/$defs/lista_status" },
+            "pronto": { "$ref": "#/$defs/lista_status" },
+            "em_progresso": { "$ref": "#/$defs/lista_status" },
+            "bloqueado": { "$ref": "#/$defs/lista_status" },
+            "concluido": { "$ref": "#/$defs/lista_status" },
+            "descartado": { "$ref": "#/$defs/lista_status" }
+          }
+        }
+      }
+    },
+    "cockpit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wip_parado_dias",
+        "wip_max_por_dev",
+        "scope_creep_max_itens",
+        "tendencia_min_ciclos",
+        "dimensoes"
+      ],
+      "properties": {
+        "wip_parado_dias": { "type": "integer", "minimum": 1 },
+        "wip_max_por_dev": { "type": "number", "exclusiveMinimum": 0 },
+        "scope_creep_max_itens": { "type": "integer", "minimum": 0 },
+        "tendencia_min_ciclos": { "type": "integer", "minimum": 1 },
+        "metricas_requerem_inicio": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "dimensoes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fluxo_eficiencia",
+            "qualidade",
+            "dependencias_externas",
+            "escopo_entregas",
+            "prontidao_marco"
+          ],
+          "properties": {
+            "fluxo_eficiencia": { "$ref": "#/$defs/dimensao_cockpit" },
+            "qualidade": { "$ref": "#/$defs/dimensao_cockpit" },
+            "dependencias_externas": { "$ref": "#/$defs/dimensao_cockpit" },
+            "escopo_entregas": { "$ref": "#/$defs/dimensao_cockpit" },
+            "prontidao_marco": { "$ref": "#/$defs/dimensao_cockpit" }
+          }
+        }
+      }
+    },
+    "forecast": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "iteracoes_mc",
+        "tipos_throughput",
+        "minimo_amostras_throughput",
+        "percentis",
+        "limite_otimismo_fator",
+        "limite_alta_incerteza_pct"
+      ],
+      "properties": {
+        "iteracoes_mc": { "type": "integer", "minimum": 1000, "maximum": 100000 },
+        "tipos_throughput": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["epico", "feature", "story", "task", "bug"] }
+        },
+        "minimo_amostras_throughput": { "type": "integer", "minimum": 3 },
+        "percentis": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "minimum": 1, "maximum": 99 }
+        },
+        "limite_otimismo_fator": { "type": "number", "exclusiveMinimum": 1 },
+        "limite_alta_incerteza_pct": { "type": "number", "exclusiveMinimum": 0, "maximum": 100 }
+      }
+    },
+    "priorizacao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tshirt_para_dias",
+        "dias_por_pessoa_mes",
+        "job_size_max_dias",
+        "limite_confidence_alerta",
+        "limite_divergencia_rank"
+      ],
+      "properties": {
+        "tshirt_para_dias": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["P", "M", "G", "GG"],
+          "properties": {
+            "P": { "type": "number", "exclusiveMinimum": 0 },
+            "M": { "type": "number", "exclusiveMinimum": 0 },
+            "G": { "type": "number", "exclusiveMinimum": 0 },
+            "GG": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "dias_por_pessoa_mes": { "type": "number", "exclusiveMinimum": 0 },
+        "job_size_max_dias": { "type": "number", "exclusiveMinimum": 0 },
+        "limite_confidence_alerta": { "type": "number", "minimum": 0, "maximum": 100 },
+        "limite_divergencia_rank": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "status_reports": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tecnico_min_palavras",
+        "tecnico_max_palavras",
+        "gestor_min_palavras",
+        "gestor_max_palavras",
+        "gestor_max_decisoes",
+        "executivo_min_palavras",
+        "executivo_max_palavras"
+      ],
+      "properties": {
+        "tecnico_min_palavras": { "type": "integer", "minimum": 1 },
+        "tecnico_max_palavras": { "type": "integer", "minimum": 1 },
+        "gestor_min_palavras": { "type": "integer", "minimum": 1 },
+        "gestor_max_palavras": { "type": "integer", "minimum": 1 },
+        "gestor_max_decisoes": { "type": "integer", "minimum": 1 },
+        "executivo_min_palavras": { "type": "integer", "minimum": 1 },
+        "executivo_max_palavras": { "type": "integer", "minimum": 1 },
+        "termos_proibidos_executivo": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "compliance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_bloqueadores", "max_operacionais", "max_informativos", "max_total"],
+      "properties": {
+        "max_bloqueadores": { "type": "integer", "minimum": 1 },
+        "max_operacionais": { "type": "integer", "minimum": 1 },
+        "max_informativos": { "type": "integer", "minimum": 1 },
+        "max_total": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "pr_check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id_regex",
+        "max_linhas_pr",
+        "max_queda_cobertura_pp",
+        "min_descricao_chars",
+        "arquivos_criticos",
+        "min_aprovadores_critico"
+      ],
+      "properties": {
+        "id_regex": { "type": "string", "minLength": 1 },
+        "max_linhas_pr": { "type": "integer", "minimum": 1 },
+        "max_queda_cobertura_pp": { "type": "number", "minimum": 0 },
+        "min_descricao_chars": { "type": "integer", "minimum": 0 },
+        "arquivos_criticos": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "min_aprovadores_critico": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "portfolio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "verde_min_proporcional",
+        "amarelo_min_proporcional",
+        "max_idade_snapshot_dias",
+        "max_pautas_reuniao"
+      ],
+      "properties": {
+        "verde_min_proporcional": { "type": "number", "minimum": 0, "maximum": 1 },
+        "amarelo_min_proporcional": { "type": "number", "minimum": 0, "maximum": 1 },
+        "max_idade_snapshot_dias": { "type": "integer", "minimum": 1 },
+        "max_pautas_reuniao": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

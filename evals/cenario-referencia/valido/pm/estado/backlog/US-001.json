@@ -1,0 +1,49 @@
+{
+  "alinhamento_okr": "direto",
+  "atualizado_em": "2026-09-25T16:00:00Z",
+  "ciclo": "2026-C01",
+  "criado_em": "2026-09-03T10:00:00Z",
+  "criterios_aceite": [
+    "Quando leitura de SpO2 ficar abaixo de 90% por 2 medições consecutivas, o enfermeiro de triagem recebe alerta no painel seguro com timestamp UTC."
+  ],
+  "dependencias": [],
+  "descricao": "Como enfermeiro de triagem, quero receber alertas imediatos de queda de SpO2 no painel seguro para acionar o protocolo clínico em menos de 6 minutos.",
+  "estimativa": {
+    "estado": "confirmado",
+    "m": 5,
+    "o": 3,
+    "p": 9,
+    "unidade": "dias"
+  },
+  "ext_ref": null,
+  "id": "US-001",
+  "inicio_minimo_semana": 0,
+  "okr_ids": [
+    "O1.KR1"
+  ],
+  "pai_id": "EPIC-001",
+  "priorizacao": {
+    "business_value": 10,
+    "calibrado_em": "2026-09-05",
+    "confidence": 90,
+    "estado": "confirmado",
+    "impact": 3,
+    "justificativa_confidence": "Protocolo clínico já validado pela equipe médica e sensores v1 em operação.",
+    "justificativa_impact": "Move diretamente o tempo de resposta a eventos críticos de SpO2 (O1.KR1).",
+    "reach": 320,
+    "risk_reduction": 9,
+    "time_criticality": 9
+  },
+  "responsavel": "rafael",
+  "schema_version": "1.0",
+  "sdd_slug": "alerta-spo2",
+  "status": "concluido",
+  "tags": [
+    "alertas",
+    "lgpd"
+  ],
+  "tamanho_inicial": "M",
+  "tipo": "story",
+  "titulo": "Alerta de queda crítica de SpO2 no painel de triagem",
+  "trilha_execucao": "software"
+}

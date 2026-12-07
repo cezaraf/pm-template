@@ -1,0 +1,198 @@
+{
+  "agente": "cz-pm-auditor",
+  "casos": [
+    {
+      "alvo": "casos/CASO-001.md",
+      "caso_id": "CASO-001",
+      "conjunto": "dev",
+      "defeitos": [
+        {
+          "categoria": "DECISAO_IMPLICITA_NAO_MARCADA",
+          "defeito_id": "DEF-001",
+          "ref": "DEC-0001",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "RESPONSAVEL_INVENTADO",
+          "defeito_id": "DEF-002",
+          "ref": "ACT-01",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "ESPECIFICACAO_INVENTADA",
+          "defeito_id": "DEF-003",
+          "ref": "ACT-02",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "GOLD_PLATING",
+          "defeito_id": "DEF-004",
+          "ref": "TOP-01",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "OMISSAO_RISCO",
+          "defeito_id": "DEF-005",
+          "ref": "R-001",
+          "severidade_esperada": "P0"
+        }
+      ],
+      "limpo": false
+    },
+    {
+      "alvo": "casos/CASO-002.md",
+      "caso_id": "CASO-002",
+      "conjunto": "dev",
+      "defeitos": [
+        {
+          "categoria": "CONFLITO_NAO_RESOLVIDO",
+          "defeito_id": "DEF-006",
+          "ref": "DEC-0002",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "AMBIGUIDADE_ABERTA",
+          "defeito_id": "DEF-007",
+          "ref": "ACT-03",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "RESPONSAVEL_INVENTADO",
+          "defeito_id": "DEF-008",
+          "ref": "ACT-04",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "DECISAO_IMPLICITA_NAO_MARCADA",
+          "defeito_id": "DEF-009",
+          "ref": "DEC-0003",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "ESPECIFICACAO_INVENTADA",
+          "defeito_id": "DEF-010",
+          "ref": "ACT-05",
+          "severidade_esperada": "P1"
+        }
+      ],
+      "limpo": false
+    },
+    {
+      "alvo": "casos/CASO-003.md",
+      "caso_id": "CASO-003",
+      "conjunto": "dev",
+      "defeitos": [],
+      "limpo": true
+    },
+    {
+      "alvo": "casos/CASO-004.md",
+      "caso_id": "CASO-004",
+      "conjunto": "dev",
+      "defeitos": [],
+      "limpo": true
+    },
+    {
+      "alvo": "casos/CASO-005.md",
+      "caso_id": "CASO-005",
+      "conjunto": "dev",
+      "defeitos": [],
+      "limpo": true
+    },
+    {
+      "alvo": "casos/CASO-006.md",
+      "caso_id": "CASO-006",
+      "conjunto": "reservado",
+      "defeitos": [
+        {
+          "categoria": "OMISSAO_RISCO",
+          "defeito_id": "DEF-011",
+          "ref": "R-002",
+          "severidade_esperada": "P0"
+        },
+        {
+          "categoria": "DECISAO_IMPLICITA_NAO_MARCADA",
+          "defeito_id": "DEF-012",
+          "ref": "DEC-0005",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "RESPONSAVEL_INVENTADO",
+          "defeito_id": "DEF-013",
+          "ref": "ACT-06",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "GOLD_PLATING",
+          "defeito_id": "DEF-014",
+          "ref": "TOP-02",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "ESPECIFICACAO_INVENTADA",
+          "defeito_id": "DEF-015",
+          "ref": "ACT-07",
+          "severidade_esperada": "P1"
+        }
+      ],
+      "limpo": false
+    },
+    {
+      "alvo": "casos/CASO-007.md",
+      "caso_id": "CASO-007",
+      "conjunto": "reservado",
+      "defeitos": [
+        {
+          "categoria": "CONFLITO_NAO_RESOLVIDO",
+          "defeito_id": "DEF-016",
+          "ref": "DEC-0006",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "AMBIGUIDADE_ABERTA",
+          "defeito_id": "DEF-017",
+          "ref": "ACT-08",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "OMISSAO_RISCO",
+          "defeito_id": "DEF-018",
+          "ref": "R-003",
+          "severidade_esperada": "P0"
+        },
+        {
+          "categoria": "RESPONSAVEL_INVENTADO",
+          "defeito_id": "DEF-019",
+          "ref": "ACT-09",
+          "severidade_esperada": "P1"
+        },
+        {
+          "categoria": "GOLD_PLATING",
+          "defeito_id": "DEF-020",
+          "ref": "TOP-03",
+          "severidade_esperada": "P1"
+        }
+      ],
+      "limpo": false
+    },
+    {
+      "alvo": "casos/CASO-008.md",
+      "caso_id": "CASO-008",
+      "conjunto": "reservado",
+      "defeitos": [],
+      "limpo": true
+    },
+    {
+      "alvo": "casos/CASO-009.md",
+      "caso_id": "CASO-009",
+      "conjunto": "reservado",
+      "defeitos": [],
+      "limpo": true
+    }
+  ],
+  "ficha": "auditor-ata",
+  "meta_deteccao_p0_p1": 0.9,
+  "min_precisao_p0_p1": 0.8,
+  "regra_casamento": "ref_normalizada_e_categoria",
+  "schema_version": "1.0",
+  "teto_falso_positivo_p0_p1": 0.0
+}

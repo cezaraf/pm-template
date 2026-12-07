@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pm-template.local/schemas/v1/raid-item.schema.json",
+  "title": "Entrada RAID (1 arquivo por item)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "tipo",
+    "titulo",
+    "descricao",
+    "status",
+    "impacto",
+    "dono",
+    "itens_afetados",
+    "criado_em"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[RAID]-[0-9]{3,}$"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": ["risco", "premissa", "issue", "dependencia"]
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 160
+    },
+    "descricao": {
+      "type": "string",
+      "minLength": 3
+    },
+    "status": {
+      "type": "string",
+      "enum": ["aberto", "mitigado", "escalado", "fechado"]
+    },
+    "impacto": {
+      "type": "string",
+      "enum": ["baixo", "medio", "alto", "critico"]
+    },
+    "probabilidade": {
+      "type": ["string", "null"],
+      "enum": ["baixa", "media", "alta", null]
+    },
+    "bloqueador": {
+      "type": "boolean"
+    },
+    "dono": {
+      "type": ["string", "null"],
+      "minLength": 1
+    },
+    "itens_afetados": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^(EPIC|FEAT|US|TASK|BUG)-[0-9]{3,}$"
+      }
+    },
+    "prazo_esperado": {
+      "type": ["string", "null"],
+      "format": "date"
+    },
+    "plano_mitigacao": {
+      "type": ["string", "null"]
+    },
+    "criado_em": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "atualizado_em": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
